@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaman Kapsülümüz: Unutulmaz Anlar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Genel Tasarım */
+        body {
+            background-color: #1f2937; /* Koyu gri, duygusal arka plan */
+            color: #f3f4f6; /* Açık renkli yazı */
+            font-family: 'Playfair Display', serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        /* Başlangıç Ekranı (Welcome Screen) */
+        #welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 1s ease-out;
+        }
+
+        /* Ana İçerik (Main Content) */
+        #main-content {
+            display: none; /* Başlangıçta gizli */
+            padding: 40px 20px;
+            animation: fadeIn 2s ease-out forwards; /* Yavaşça görünür olma efekti */
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Başlıklar ve Yazılar */
+        h1 { font-size: 3rem; margin-bottom: 50px; color: #f87171; }
+        h2 { font-size: 2.2rem; margin-top: 60px; color: #f87171; }
+        p { font-size: 1.2rem; max-width: 800px; margin: 15px auto; }
+        .date { font-style: italic; color: #a3a3a3; margin-top: 5px; display: block; }
+
+        /* Buton Tasarımı */
+        #start-button {
+            padding: 15px 35px;
+            font-size: 1.5rem;
+            border: 2px solid #f87171;
+            color: white;
+            background: none;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+            margin-top: 30px;
+        }
+
+        #start-button:hover {
+            background-color: #f87171;
+            transform: scale(1.05);
+        }
+
+        /* Anı Kutuları (Fotoğraf ve Açıklama) */
+        .memory-box {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 80px;
+            border: 1px solid rgba(243, 244, 246, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        .image-container img {
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            transition: transform 0.5s ease-in-out, filter 0.5s;
+        }
+
+        /* Duygusal Efekt: Fotoğrafın üzerine gelince hafifçe büyütme ve canlandırma */
+        .image-container img:hover {
+            transform: scale(1.03);
+            filter: brightness(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="background-music" src="fon_muzigi.mp3" loop></audio>
+
+    <div id="welcome-screen">
+        <h1 style="font-size: 4rem;">Bizim Hikayemiz...</h1>
+        <p style="font-size: 1.5rem;">Sadece kalplerin görebileceği bir zaman kapsülü.</p>
+        <button id="start-button">Anılarımızı Keşfet ve Dinle</button>
+    </div>
+
+    <div id="main-content">
+        <h1>UNUTULMAZ ANLARIMIZIN SİTESİ</h1>
+        <p style="color: #6b7280;">Birlikteliğimizin her anı kıymetli. İşte o günlerden kalan bazı izler...</p>
+
+        <h2>🕊️ Anıtkabir'de İlk Hatıra Karemiz</h2>
+        <p>Her şeyin başladığı, attığımız her adımın anlamlı olduğu o gün... Belki de hikayemizdeki en özel "ilk" bu gezide gizliydi.</p>
+        <span class="date">28 Kasım 2025</span>
+
+        <div class="memory-box">
+            <div class="image-container">
+                <img src="ani_selfie.jpg" alt="Anıtkabir önünde selfie">
+                <img src="ani_tek.jpg" alt="Anıtkabir'de tek fotoğraf">
+            </div>
+        </div>
+        
+        <h2>⚙️ Teknik Geziler, Kolarc ve Koca Bir Ekip Ruhu</h2>
+        <p>Yalnızca derslerden ibaret olmayan bir üniversite hayatı. "Technical Experience Club" ile tamamladığımız geziler, kurduğumuz dostluklar ve ekip olmanın tadı.</p>
+        <span class="date">Kulüp Gezisinden</span>
+        
+        <div class="memory-box">
+             <div class="image-container">
+                <img src="kolarc_grup.jpg" alt="Kolarc Teknik Gezi Grup Fotoğrafı">
+            </div>
+        </div>
+
+        <h2>📸 Dostluk Kareleri ve En İyi Anlarımız</h2>
+        <p>Gezinin ve o günün yorgunluğu yüzümüzde olsa da, bu anları paylaşmanın verdiği enerji paha biçilmezdi. Güneş gözlüğü altındaki o ciddi bakışlar bile güzel bir anı şimdi.</p>
+        <span class="date">Keyifli Bir Moladan</span>
+
+        <div class="memory-box">
+            <div class="image-container">
+                <img src="grup_selfie.jpg" alt="Grup Selfie">
+            </div>
+        </div>
+
+        <footer>
+            <p style="font-size: 0.9rem; margin-top: 80px;">&copy; 2025 Anılarımızdan Sevgiyle.</p>
+        </footer>
+    </div>
+
+    <script>
+        // JavaScript İletişim Mantığı
+        const startButton = document.getElementById('start-button');
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const mainContent = document.getElementById('main-content');
+        const music = document.getElementById('background-music');
+
+        startButton.addEventListener('click', function() {
+            // 1. Müziği Başlat
+            music.play().catch(error => {
+                console.log("Müzik otomatik başlatılamadı. Kullanıcı etkileşimi gerekiyor.");
+                // Eğer hata olursa, kullanıcıya bir uyarı gösterebilirsiniz.
+            });
+
+            // 2. Başlangıç Ekranını Yok Et (Fade Out)
+            welcomeScreen.style.opacity = '0';
+            
+            // 3. Ana İçeriği Yavaşça Göster
+            setTimeout(() => {
+                welcomeScreen.style.display = 'none';
+                mainContent.style.display = 'block';
+            }, 1000); // 1 saniye sonra (opacity geçişi kadar bekler)
+        });
+    </script>
+
+</body>
+</html>
